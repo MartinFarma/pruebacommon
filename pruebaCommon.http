@@ -1,0 +1,6 @@
+@pruebaCommon_HostAddress = http://localhost:5233
+
+GET {{pruebaCommon_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
