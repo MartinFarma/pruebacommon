@@ -1,25 +1,53 @@
+using Farmacity.Apis.Sys.ApiUtils.Reference.V1;
+using Farmacity.NetCore.Common.Apis.Extensions;
+using Farmacity.NetCore.Common.Apis.Implementations;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
 builder.Services.AddControllers();
+builder.Services.AddMvc();
+builder
+    .AddFarmacityApiCommon()
+    .AddReferenceClient()
+    .Services
+    .AddSwaggerGen()
+    .AddConnections()
+    //.AddHostedService<StartupService>()
+    //.AddSingleton<IAdapterOptions, AdapterApplicationOptions>()
+    //.AddTargetAdapters()
+    ;
+
+var app = builder
+    .Build()
+    .UseFarmacityApiCommon();
+
+FarmacityApiUtils.LogProgramInformation(builder);
+
+
+
+
+
+
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+//builder.Services.AddEndpointsApiExplorer();
+//builder.Services.AddSwaggerGen();
+//builder.Services.AddConnections();
+//var app = builder.Build();
 
-var app = builder.Build();
-
-// Configure the HTTP request pipeline.
+//// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
+//app.UseHttpsRedirection();
 
-app.UseAuthorization();
+//app.UseAuthorization();
 
-app.MapControllers();
+//app.MapControllers();
 
+//app.Run();
 app.Run();
