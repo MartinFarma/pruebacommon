@@ -11,6 +11,7 @@
     <PackageReference Include="Farmacity.Akeneo.Client" Version="2.15.0" />
     <PackageReference Include="Farmacity.Apis.Be.Catalog.Asset.V1" Version="1.9.0" />
     <PackageReference Include="Farmacity.Apis.Be.Catalog.Brand.V1" Version="1.9.0" />
+    <PackageReference Include="Farmacity.Apis.Be.Catalog.Product.V2" Version="1.9.0" />
     <PackageReference Include="Farmacity.Napse.Client" Version="2.15.0" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
   </ItemGroup>

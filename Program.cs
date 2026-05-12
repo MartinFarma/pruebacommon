@@ -1,22 +1,28 @@
 using Farmacity.Apis.Sys.ApiUtils.Reference.V1;
 using Farmacity.NetCore.Common.Apis.Extensions;
 using Farmacity.NetCore.Common.Apis.Implementations;
+using Farmacity.Apis.Be.Catalog.Brand.V1;
+using Farmacity.Apis.Be.Catalog.Product.V2;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
-builder.Services.AddControllers();
-builder.Services.AddMvc();
+//builder.Services.AddControllers();
+//builder.Services.AddMvc();
 builder
     .AddFarmacityApiCommon()
     .AddReferenceClient()
+    .AddBrandApiClient()
+    .AddProductApiClient()
     .Services
     .AddSwaggerGen()
-    .AddConnections()
-    //.AddHostedService<StartupService>()
-    //.AddSingleton<IAdapterOptions, AdapterApplicationOptions>()
-    //.AddTargetAdapters()
+   // 
+    //.AddConnections()
+                           //.AddHostedService<StartupService>()
+                           //.AddSingleton<IAdapterOptions, AdapterApplicationOptions>()
+                           //.AddTargetAdapters()
     ;
 
 var app = builder
