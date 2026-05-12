@@ -1,3 +1,4 @@
+using Farmacity.Apis.Be.Catalog.Brand.V1;
 using Microsoft.AspNetCore.Mvc;
 
 namespace pruebaCommon.Controllers
@@ -12,10 +13,12 @@ namespace pruebaCommon.Controllers
         };
 
         private readonly ILogger<WeatherForecastController> _logger;
+        private readonly IBrandApiClient _brandApiClient;
 
-        public WeatherForecastController(ILogger<WeatherForecastController> logger)
+        public WeatherForecastController(ILogger<WeatherForecastController> logger, IBrandApiClient brandApiClient)
         {
             _logger = logger;
+            _brandApiClient = brandApiClient;
         }
 
         [HttpGet(Name = "GetWeatherForecast")]
@@ -29,5 +32,11 @@ namespace pruebaCommon.Controllers
             })
             .ToArray();
         }
+
+        //[HttpGet(Name = "getAllBrands")]
+        //public IEnumerable<Brand> getAllBrands()
+        //{
+        //    return _brandApiClient.GetAllBrands();
+        //}
     }
 }

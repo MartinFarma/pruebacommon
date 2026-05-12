@@ -7,6 +7,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Azure.Identity" Version="1.17.1" />
+    <PackageReference Include="Farmacity.Apis.Be.Catalog.Brand.V1" Version="1.9.0" />
+    <PackageReference Include="Farmacity.Apis.Sys.ApiUtils.Reference.V1" Version="1.9.0" />
+    <PackageReference Include="Farmacity.NetCore.Common.Apis" Version="2.16.0-59063" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
   </ItemGroup>
 
