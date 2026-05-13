@@ -1,26 +1,19 @@
 using Farmacity.Apis.Be.Catalog.Brand.V1;
 using Microsoft.AspNetCore.Mvc;
 
+
 namespace pruebaCommon.Controllers
 {
     [ApiController]
     [Route("[controller]")]
-    public class WeatherForecastController : ControllerBase
+    public class WeatherForecastController (ILogger<WeatherForecastController> logger, IBrandApiClient brandApiClient) : ControllerBase
     {
         private static readonly string[] Summaries = new[]
         {
             "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
         };
 
-        private readonly ILogger<WeatherForecastController> _logger;
-        private readonly IBrandApiClient _brandApiClient;
-
-        public WeatherForecastController(ILogger<WeatherForecastController> logger, IBrandApiClient brandApiClient)
-        {
-            _logger = logger;
-            _brandApiClient = brandApiClient;
-        }
-
+      
         [HttpGet(Name = "GetWeatherForecast")]
         public IEnumerable<WeatherForecast> Get()
         {
@@ -33,10 +26,17 @@ namespace pruebaCommon.Controllers
             .ToArray();
         }
 
-        //[HttpGet(Name = "getAllBrands")]
-        //public IEnumerable<Brand> getAllBrands()
-        //{
-        //    return _brandApiClient.GetAllBrands();
-        //}
+        [HttpGet("getAllBrands")]
+        public IActionResult getAllBrands()
+        {
+            var brands = brandApiClient.GetAllBrands().ToList();
+            return Ok(brands);
+        }
+        [HttpGet("getBrandById")]
+        public IActionResult getBrandById(string brandCode)
+        {
+            var brand = brandApiClient.GetBrandById(brandCode);
+            return Ok(brand);
+        }
     }
 }
