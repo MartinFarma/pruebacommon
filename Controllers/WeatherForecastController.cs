@@ -1,22 +1,18 @@
 using Microsoft.AspNetCore.Mvc;
+using Farmacity.Apis.Be.Catalog.Product.V2;
+using Microsoft.Extensions.Logging;
 
 namespace pruebaCommon.Controllers
 {
     [ApiController]
     [Route("[controller]")]
-    public class WeatherForecastController : ControllerBase
+    public class WeatherForecastController(IProductApiClient productApiClient
+, ILogger<WeatherForecastController> logger) : ControllerBase
     {
         private static readonly string[] Summaries = new[]
         {
             "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
         };
-
-        private readonly ILogger<WeatherForecastController> _logger;
-
-        public WeatherForecastController(ILogger<WeatherForecastController> logger)
-        {
-            _logger = logger;
-        }
 
         [HttpGet(Name = "GetWeatherForecast")]
         public IEnumerable<WeatherForecast> Get()
@@ -29,5 +25,21 @@ namespace pruebaCommon.Controllers
             })
             .ToArray();
         }
+
+        [HttpGet("productBySku")]
+        public async Task<IActionResult> ObtenerProdcutosBySku(string sku)
+        {
+            var product = await productApiClient.GetProductById(sku, "AR");
+            return Ok(product);
+        }
+
+        [HttpGet("productByEan")]
+        public async Task<IActionResult> ObtenerProdcutosByEan(string ean)
+        {
+            var product = await productApiClient.GetProductByEan(ean, "AR");
+            return Ok(product);
+        }
+
+
     }
 }
